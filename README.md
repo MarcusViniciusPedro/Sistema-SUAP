@@ -23,17 +23,30 @@ O código-fonte do projeto Spring Boot fica em `Sistema_Gestao_Chamados_Academic
 
 ## Como executar
 
+> **Atenção — exige JDK 21 (não Java 25).** O projeto usa **Spring Boot 3.3.5**, que **não suporta bytecode do Java 25**. Se a aplicação for iniciada com o JDK 25, ela falha com o erro `Unsupported class file major version 69`. Use o **Temurin/Adoptium JDK 21** (por exemplo, `C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot`). Não é necessário ter o Maven instalado globalmente: o projeto inclui o **Maven Wrapper** (`mvnw`, `mvnw.cmd`, `.mvn/wrapper/`).
+
 A partir da pasta do projeto (`Sistema_Gestao_Chamados_Academicos_Java21/`):
 
+**Windows (PowerShell):** aponte o `JAVA_HOME` para o JDK 21 **antes** de rodar o wrapper:
+
+```powershell
+$env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot"
+.\mvnw clean spring-boot:run
+```
+
+**Linux/macOS:**
+
 ```bash
-mvn spring-boot:run
+./mvnw clean spring-boot:run
 ```
 
 Para compilar e rodar os testes:
 
 ```bash
-mvn clean test
+./mvnw clean test
 ```
+
+> **Dica ao trocar de JDK:** se você já tinha compilado o projeto com outra versão do Java, apague a pasta `target/` antes de recompilar para evitar `.class` desatualizados (stale) de uma execução anterior.
 
 A aplicação sobe em `http://localhost:8080`. O acesso às telas exige autenticação (tela de login em `/login`).
 
