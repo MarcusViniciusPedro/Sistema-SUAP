@@ -1,104 +1,464 @@
+/* ============================================================================
+   Sistema de Gestao de Chamados Academicos - folha de estilo unica.
+   Visual inspirado no SUAP: pagina clara, barra superior charcoal e acentos
+   verdes IFSP. Sem framework, CDN, fonte externa ou imagem; apenas uma folha
+   autossuficiente com a pilha de fontes do sistema. Todos os seletores da
+   versao anterior foram preservados (reestilizados, nunca removidos).
+   ============================================================================ */
+
+:root {
+    /* Paleta verde IFSP/SUAP (mesma familia usada pelos graficos e legendas). */
+    --verde-claro: #92d050;
+    --verde: #5f9f2f;
+    --verde-escuro: #1f4e2f;
+    --verde-link: #0b5e20;
+    --verde-acento: #4caf2e;
+    --verde-acento-hover: #3d8f23;
+
+    /* Charcoal da barra superior + tons neutros claros do conteudo. */
+    --charcoal: #2b2f33;
+    --charcoal-borda: #1f2225;
+    --texto: #23282d;
+    --texto-suave: #5b6268;
+    --fundo: #f4f6f4;
+    --superficie: #ffffff;
+    --borda: #e0e4e0;
+    --borda-forte: #cfd6cf;
+
+    /* Tonalidades suaves para cabecalho de tabela e faixas de apoio. */
+    --verde-fundo: #eef6e7;
+    --verde-fundo-borda: #d4e6c3;
+    --zebra: #f7faf4;
+
+    --raio: 10px;
+    --raio-pequeno: 6px;
+    --sombra: 0 1px 3px rgba(16, 24, 16, .08), 0 1px 2px rgba(16, 24, 16, .06);
+    --sombra-hover: 0 4px 12px rgba(16, 24, 16, .14);
+    --fonte: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+        Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
 body {
-    font-family: Arial, sans-serif;
-    margin: 30px;
-    background-color: #f7f7f7;
-    color: #222;
+    font-family: var(--fonte);
+    margin: 0;
+    padding: 0 24px 48px;
+    background-color: var(--fundo);
+    color: var(--texto);
+    line-height: 1.55;
+    font-size: 15px;
 }
 
 h1 {
-    color: #1f4e2f;
+    color: var(--superficie);
+    font-size: 1.3rem;
+    margin: 0;
+    font-weight: 600;
+}
+
+h2 {
+    color: var(--verde-escuro);
+    font-weight: 600;
+    margin: 24px 0 12px;
 }
 
 a {
-    color: #0b5e20;
+    color: var(--verde-link);
     text-decoration: none;
-    font-weight: bold;
+    font-weight: 600;
 }
 
-table {
-    border-collapse: collapse;
-    width: 100%;
-    background-color: white;
-    margin-top: 15px;
+a:hover { text-decoration: underline; }
+
+/* ---------------------------------------------------------------------------
+   Barra superior (charcoal, horizontal): titulo claro + navegacao + Sair.
+   O markup HTML nao muda; apenas o estilo faz a <header> virar uma faixa escura.
+   --------------------------------------------------------------------------- */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    background-color: var(--charcoal);
+    color: #f1f3f2;
+    padding: 14px 24px;
+    margin: 0 -24px 24px;
+    border-bottom: 3px solid var(--verde-acento);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .18);
 }
 
-th, td {
-    border: 1px solid #ccc;
-    padding: 8px;
-    text-align: left;
-    vertical-align: top;
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
 }
 
-th {
-    background-color: #92d050;
-    color: #000;
+nav a {
+    color: #d7dcd9;
+    font-weight: 500;
+    padding: 7px 12px;
+    border-radius: var(--raio-pequeno);
+    transition: background-color .15s ease, color .15s ease;
 }
 
+nav a:hover {
+    background-color: rgba(255, 255, 255, .1);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+nav form,
+.acoes form { display: inline; margin: 0; }
+
+/* Botao Sair dentro da barra escura: pilula verde discreta. */
+nav button {
+    background-color: var(--verde-acento);
+    border: 0;
+    color: #fff;
+    padding: 7px 16px;
+}
+
+nav button:hover { background-color: var(--verde-acento-hover); }
+
+/* ---------------------------------------------------------------------------
+   Mensagens de feedback.
+   --------------------------------------------------------------------------- */
 .mensagem-sucesso {
-    color: green;
-    font-weight: bold;
+    color: var(--verde-escuro);
+    font-weight: 700;
+    background: var(--verde-fundo);
+    border: 1px solid var(--verde-fundo-borda);
+    border-left: 4px solid var(--verde-acento);
+    padding: 10px 14px;
+    border-radius: var(--raio-pequeno);
+    margin: 14px 0;
 }
 
 .mensagem-erro {
-    color: red;
-    font-weight: bold;
+    color: #9c2a2a;
+    font-weight: 700;
+    background: #fdecec;
+    border: 1px solid #f3c6c6;
+    border-left: 4px solid #d64545;
+    padding: 10px 14px;
+    border-radius: var(--raio-pequeno);
+    margin: 14px 0;
 }
 
+/* ---------------------------------------------------------------------------
+   Cartoes brancos arredondados com borda suave e sombra leve.
+   --------------------------------------------------------------------------- */
 .card {
-    background-color: white;
-    border: 1px solid #ccc;
-    padding: 18px;
-    margin-top: 15px;
-    margin-bottom: 15px;
+    background-color: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 20px 22px;
+    margin: 16px 0;
+    box-shadow: var(--sombra);
 }
 
+/* Painel de metricas: grade responsiva de cartoes com o numero em destaque. */
+.painel {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 16px;
+}
+
+.painel .card {
+    margin: 0;
+    text-align: center;
+}
+
+.painel .card strong {
+    color: var(--texto-suave);
+    font-weight: 600;
+    font-size: .9rem;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+
+.painel .card p {
+    font-size: 2.2rem;
+    margin: 10px 0 0;
+    color: var(--verde-escuro);
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Grade de filtros dentro de um cartao. */
+.filtros {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+    align-items: end;
+}
+
+.filtros label {
+    display: flex;
+    flex-direction: column;
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--texto-suave);
+    gap: 2px;
+}
+
+.filtros input,
+.filtros select {
+    max-width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Tabelas: cabecalho verde suave, linhas separadas, zebra e hover.
+   --------------------------------------------------------------------------- */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    background-color: var(--superficie);
+    margin-top: 16px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    overflow: hidden;
+}
+
+th, td {
+    padding: 11px 14px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--borda);
+}
+
+th {
+    background-color: var(--verde-fundo);
+    color: var(--verde-escuro);
+    font-weight: 700;
+    border-bottom: 2px solid var(--verde-fundo-borda);
+}
+
+tbody tr:nth-child(even) { background-color: var(--zebra); }
+tbody tr:hover { background-color: #eef4e8; }
+tbody tr:last-child td { border-bottom: 0; }
+
+/* ---------------------------------------------------------------------------
+   Formularios: campos arredondados com anel de foco verde.
+   --------------------------------------------------------------------------- */
 input, textarea, select {
     width: 100%;
     max-width: 600px;
-    padding: 7px;
+    padding: 9px 11px;
     margin-top: 4px;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
+    border: 1px solid var(--borda-forte);
+    border-radius: var(--raio-pequeno);
+    font-family: inherit;
+    font-size: .95rem;
+    color: var(--texto);
+    background: var(--superficie);
+    transition: border-color .15s ease, box-shadow .15s ease;
 }
 
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--verde-acento);
+    box-shadow: 0 0 0 3px rgba(76, 175, 46, .2);
+}
+
+textarea { min-height: 120px; resize: vertical; }
+
+/* ---------------------------------------------------------------------------
+   Botoes: pilulas verdes solidas, texto branco, com hover que escurece e eleva.
+   --------------------------------------------------------------------------- */
 button {
-    background-color: #92d050;
-    border: 1px solid #5f9f2f;
-    padding: 8px 16px;
+    background-color: var(--verde-acento);
+    border: 0;
+    border-radius: 999px;
+    padding: 9px 20px;
     cursor: pointer;
-    font-weight: bold;
+    font-weight: 600;
+    font-size: .95rem;
+    color: #fff;
+    font-family: inherit;
+    transition: background-color .15s ease, transform .1s ease, box-shadow .15s ease;
 }
 
-/* Complementos de layout: mesma paleta verde e tabela da versão de referência. */
-header {display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
-nav {display:flex;align-items:center;flex-wrap:wrap;gap:16px;} nav form, .acoes form {display:inline;margin:0;}
-.painel {display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;}
-.painel .card {margin:6px 0;} .painel .card p {font-size:1.8rem;margin:12px 0 0;color:#1f4e2f;}
-.filtros {display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;align-items:end;}
-.filtros input,.filtros select {max-width:100%;box-sizing:border-box;}
-.botao {display:inline-block;background:#92d050;padding:10px 14px;margin:4px;border:1px solid #5f9f2f;color:#000;}
-.btn-link {background:none;border:0;padding:0;color:#0b5e20;text-decoration:underline;}
-.login {max-width:460px;margin:9vh auto;} .ajuda {color:#555;font-size:.9rem;}
-.acoes {min-width:230px;} .acoes a {margin-right:8px;}
-.grafico canvas {display:block;max-width:100%;margin-top:12px;}
-/* Layout do grafico de pizza: canvas ao lado da legenda. */
-.grafico-pizza {display:flex;align-items:center;flex-wrap:wrap;gap:24px;margin-top:12px;}
-.legenda {list-style:none;margin:0;padding:0;}
-.legenda li {display:flex;align-items:center;gap:8px;margin:6px 0;font-size:.95rem;}
-.legenda .cor {display:inline-block;width:16px;height:16px;border:1px solid #5f9f2f;}
+button:hover {
+    background-color: var(--verde-acento-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--sombra-hover);
+}
 
-/* Pre-visualizacao do relatorio: imita uma folha A4 do arquivo que sera baixado. */
-.documento {background:#fff;color:#222;max-width:820px;margin:18px auto;padding:48px 56px;
-    border:1px solid #ccc;box-shadow:0 3px 14px rgba(0,0,0,.15);}
-.documento .doc-cabecalho {border-bottom:3px solid #1f4e2f;padding-bottom:12px;margin-bottom:18px;}
-.documento .doc-cabecalho h2 {color:#1f4e2f;margin:0;}
-.documento .doc-cabecalho .doc-sub {color:#555;font-size:.9rem;margin-top:4px;}
-.documento .doc-criterios {font-size:.9rem;margin:0 0 18px;}
-.documento .doc-criterios li {margin:2px 0;}
-.documento .doc-totais {display:flex;flex-wrap:wrap;gap:18px;font-size:.9rem;margin:14px 0 20px;
-    padding:10px 14px;background:#f2f8ec;border:1px solid #cfe3bd;}
-.documento table {margin-top:0;}
-.documento .doc-rodape {margin-top:22px;border-top:1px solid #ccc;padding-top:10px;
-    color:#777;font-size:.8rem;text-align:center;}
-.previa-aviso {max-width:820px;margin:0 auto;color:#555;font-size:.9rem;}
-@media(max-width:720px){body{margin:14px;}table{display:block;overflow-x:auto;}
-    .documento{padding:24px 18px;} }
+button:active { transform: translateY(0); }
+
+/* Ancora com aparencia de botao. */
+.botao {
+    display: inline-block;
+    background: var(--verde-acento);
+    padding: 9px 18px;
+    margin: 4px 4px 4px 0;
+    border: 0;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 600;
+    transition: background-color .15s ease, transform .1s ease, box-shadow .15s ease;
+}
+
+.botao:hover {
+    background: var(--verde-acento-hover);
+    text-decoration: none;
+    transform: translateY(-1px);
+    box-shadow: var(--sombra-hover);
+}
+
+/* Botao com aparencia de link (ex.: Excluir na tabela). */
+.btn-link {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    color: var(--verde-link);
+    text-decoration: underline;
+    font-weight: 600;
+    box-shadow: none;
+}
+
+.btn-link:hover {
+    background: none;
+    color: #8a2222;
+    transform: none;
+    box-shadow: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Telas auxiliares: login centralizado e textos de ajuda.
+   --------------------------------------------------------------------------- */
+.login {
+    max-width: 420px;
+    margin: 9vh auto;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 32px 30px;
+    box-shadow: var(--sombra-hover);
+}
+
+.ajuda {
+    color: var(--texto-suave);
+    font-size: .9rem;
+}
+
+/* Celula de acoes: links de acao inline + formulario de exclusao inline. */
+.acoes { min-width: 230px; white-space: nowrap; }
+.acoes a { margin-right: 10px; }
+
+/* ---------------------------------------------------------------------------
+   Graficos de pizza (canvas ao lado da legenda), desenhados sem CDN.
+   --------------------------------------------------------------------------- */
+.grafico canvas {
+    display: block;
+    max-width: 100%;
+    margin-top: 12px;
+}
+
+.grafico-pizza {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 28px;
+    margin-top: 14px;
+}
+
+.legenda { list-style: none; margin: 0; padding: 0; }
+
+.legenda li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 7px 0;
+    font-size: .95rem;
+}
+
+.legenda .cor {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--verde);
+    border-radius: 3px;
+}
+
+/* ---------------------------------------------------------------------------
+   Pre-visualizacao do relatorio: imita a folha do arquivo que sera baixado.
+   --------------------------------------------------------------------------- */
+.documento {
+    background: #fff;
+    color: var(--texto);
+    max-width: 820px;
+    margin: 18px auto;
+    padding: 48px 56px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: 0 6px 24px rgba(16, 24, 16, .16);
+}
+
+.documento .doc-cabecalho {
+    border-bottom: 3px solid var(--verde-escuro);
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+}
+
+.documento .doc-cabecalho h2 { color: var(--verde-escuro); margin: 0; }
+
+.documento .doc-cabecalho .doc-sub {
+    color: var(--texto-suave);
+    font-size: .9rem;
+    margin-top: 4px;
+}
+
+.documento .doc-criterios { font-size: .9rem; margin: 0 0 18px; padding-left: 20px; }
+.documento .doc-criterios li { margin: 3px 0; }
+
+.documento .doc-totais {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: .9rem;
+    margin: 14px 0 20px;
+    padding: 12px 16px;
+    background: var(--verde-fundo);
+    border: 1px solid var(--verde-fundo-borda);
+    border-radius: var(--raio-pequeno);
+}
+
+.documento table { margin-top: 0; }
+
+.documento .doc-rodape {
+    margin-top: 24px;
+    border-top: 1px solid var(--borda);
+    padding-top: 12px;
+    color: var(--texto-suave);
+    font-size: .8rem;
+    text-align: center;
+}
+
+.previa-aviso {
+    max-width: 820px;
+    margin: 0 auto;
+    color: var(--texto-suave);
+    font-size: .9rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Responsivo.
+   --------------------------------------------------------------------------- */
+@media (max-width: 720px) {
+    body { padding: 0 14px 32px; }
+    header { padding: 12px 14px; margin: 0 -14px 18px; }
+    h1 { font-size: 1.1rem; }
+    nav { gap: 2px; }
+    table { display: block; overflow-x: auto; }
+    .documento { padding: 24px 18px; }
+    .painel { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+}
